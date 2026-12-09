@@ -1,0 +1,55 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#0e1a14;color:#eef7f0;line-height:1.7}
+a{color:inherit;text-decoration:none}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 24px;background:#123524;border-bottom:1px solid #1e4d33;position:sticky;top:0;z-index:10}
+.brand{font-size:1.25rem;font-weight:800;color:#ffd66b}
+.topbar nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar nav a{padding:6px 10px;border-radius:8px;font-weight:600}
+.topbar nav a:hover{background:#1a4a30}
+.badge{background:#1e4d33;color:#ffd66b;padding:4px 12px;border-radius:20px;font-size:.85rem}
+.cta{display:inline-block;background:#ffd66b;color:#123524;font-weight:800;padding:8px 18px;border-radius:10px;border:none;cursor:pointer}
+.cta:hover{background:#ffc93c}
+.cta.big{padding:12px 26px;font-size:1.05rem}
+.ghost{display:inline-block;border:1px solid #2f6b46;padding:11px 24px;border-radius:10px;font-weight:700;margin-inline-start:10px}
+main{max-width:1000px;margin:0 auto;padding:28px 20px 60px}
+.hero{background:linear-gradient(135deg,#123524,#0e2a1c);border:1px solid #1e4d33;border-radius:18px;padding:42px 30px;text-align:center;margin-bottom:26px}
+.hero h1{font-size:2rem;margin-bottom:10px;color:#ffd66b}
+.hero p{color:#cfe8d8;max-width:640px;margin:0 auto 20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:30px}
+.stat{background:#123524;border:1px solid #1e4d33;border-radius:14px;text-align:center;padding:18px}
+.stat strong{display:block;font-size:1.6rem;color:#ffd66b}
+.stat span{color:#cfe8d8;font-size:.9rem}
+h2{color:#ffd66b;margin:26px 0 14px;font-size:1.35rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:#123524;border:1px solid #1e4d33;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:1.1rem;color:#eef7f0}
+.card p{color:#cfe8d8;font-size:.95rem}
+.card small{color:#8fbfa4}
+.tag{align-self:flex-start;background:#1e4d33;color:#ffd66b;font-size:.8rem;padding:3px 12px;border-radius:20px}
+.filter{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.pill{border:1px solid #2f6b46;padding:6px 18px;border-radius:20px;font-weight:700}
+.pill.active{background:#ffd66b;color:#123524;border-color:#ffd66b}
+.form-card{background:#123524;border:1px solid #1e4d33;border-radius:14px;padding:24px;max-width:560px;margin:0 auto 26px}
+.form-card h1,.form-card h2{color:#ffd66b;margin-bottom:10px}
+label{display:block;margin-bottom:14px;font-weight:700;color:#cfe8d8}
+input,textarea,select{width:100%;margin-top:6px;padding:10px 12px;border-radius:10px;border:1px solid #2f6b46;background:#0e2a1c;color:#eef7f0;font-size:1rem;font-family:inherit}
+input:focus,textarea:focus,select:focus{outline:2px solid #ffd66b}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;justify-content:space-between;align-items:center;background:#123524;border:1px solid #1e4d33;border-radius:12px;padding:14px 18px}
+.row:hover{border-color:#ffd66b}
+.row small{color:#8fbfa4}
+.thread,.replies{background:#123524;border:1px solid #1e4d33;border-radius:14px;padding:20px;margin-bottom:20px}
+.thread h1{color:#ffd66b;font-size:1.5rem;margin-bottom:6px}
+.thread small{color:#8fbfa4}
+.thread .body{margin-top:12px}
+.reply{border-top:1px solid #1e4d33;padding:12px 0}
+.reply small{color:#8fbfa4;margin-inline-start:8px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.facts div{background:#0e2a1c;border:1px solid #1e4d33;border-radius:10px;padding:10px 14px}
+.facts dt{color:#8fbfa4;font-size:.85rem}
+.facts dd{font-weight:700}
+.flashes{margin-bottom:18px}
+.flash{background:#7a2c1e;border:1px solid #a33;color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:8px}
+.muted{color:#8fbfa4}
+footer{text-align:center;padding:20px;color:#5e8a6f;border-top:1px solid #1e4d33}
+@media(max-width:600px){.hero{padding:30px 18px}.hero h1{font-size:1.5rem}}

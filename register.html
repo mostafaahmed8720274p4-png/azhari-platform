@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}إنشاء حساب{% endblock %}
+{% block content %}
+<section class="form-card">
+  <h1>إنشاء حساب جديد</h1>
+  <p class="muted">مخصص لطلاب الصف الثالث الثانوي الأزهري.</p>
+  <form method="post">
+    <label>اسم الطالب
+      <input name="student_name" required value="{{ form.get('student_name','') }}">
+    </label>
+    <label>اسم ولي الأمر
+      <input name="parent_name" required value="{{ form.get('parent_name','') }}">
+    </label>
+    <label>رقم هاتف الطالب
+      <input name="student_phone" required inputmode="tel" value="{{ form.get('student_phone','') }}">
+    </label>
+    <label>رقم هاتف ولي الأمر
+      <input name="parent_phone" required inputmode="tel" value="{{ form.get('parent_phone','') }}">
+    </label>
+    <label>البريد الإلكتروني
+      <input type="email" name="email" required value="{{ form.get('email','') }}">
+    </label>
+    <label>القسم
+      <select name="section" required>
+        <option value="" {{ 'selected' if not form.get('section') }}>اختر القسم</option>
+        <option value="علمي" {{ 'selected' if form.get('section')=='علمي' }}>علمي</option>
+        <option value="أدبي" {{ 'selected' if form.get('section')=='أدبي' }}>أدبي</option>
+      </select>
+    </label>
+    <label>كلمة المرور
+      <input type="password" name="password" required minlength="8">
+    </label>
+    <label>تأكيد كلمة المرور
+      <input type="password" name="confirm_password" required minlength="8">
+    </label>
+    <button class="cta big" type="submit">إنشاء الحساب</button>
+  </form>
+  <p class="muted">لديك حساب بالفعل؟ <a href="{{ url_for('login') }}">تسجيل الدخول</a></p>
+</section>
+{% endblock %}

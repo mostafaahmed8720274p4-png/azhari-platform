@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}تسجيل الدخول{% endblock %}
+{% block content %}
+<section class="form-card">
+  <h1>تسجيل الدخول</h1>
+  <form method="post">
+    <label>البريد الإلكتروني
+      <input type="email" name="email" required>
+    </label>
+    <label>كلمة المرور
+      <input type="password" name="password" required>
+    </label>
+    <button class="cta big" type="submit">دخول</button>
+  </form>
+  <p class="muted">ليس لديك حساب؟ <a href="{{ url_for('register') }}">إنشاء حساب جديد</a></p>
+</section>
+{% endblock %}

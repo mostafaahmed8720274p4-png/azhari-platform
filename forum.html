@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}المنتدى{% endblock %}
+{% block content %}
+<h1>المنتدى</h1>
+<section class="form-card">
+  {% if user %}
+    <h2>موضوع جديد</h2>
+    <form method="post" action="{{ url_for('forum_new') }}">
+      <label>العنوان <input name="title" required></label>
+      <label>الموضوع <textarea name="body" rows="4" required></textarea></label>
+      <button class="cta" type="submit">نشر</button>
+    </form>
+  {% else %}
+    <p>سجل دخولك لتشارك في المنتدى. <a href="{{ url_for('login') }}">تسجيل الدخول</a></p>
+  {% endif %}
+</section>
+<div class="list">
+  {% for p in rows %}
+    <a class="row" href="{{ url_for('forum_thread', post_id=p['id']) }}">
+      <div>
+        <h3>{{ p['title'] }}</h3>
+        <small>بواسطة {{ p['student_name'] }} · {{ p['created_at'][:16] }}</small>
+      </div>
+      <span>›</span>
+    </a>
+  {% else %}
+    <p>لا توجد مواضيع بعد، كن أول من يكتب!</p>
+  {% endfor %}
+</div>
+{% endblock %}

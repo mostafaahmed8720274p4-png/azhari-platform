@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}الرئيسية | منصة الأزهر للصف الثالث الثانوي{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>منصة الأزهر للصف الثالث الثانوي</h1>
+  <p>كل ما تحتاجه لكشف ثانوية أزهرية: كورسات علمي وأدبي، منتدى للمراجعة والأسئلة، ومتابعة حسابك كل ذلك في مكان واحد.</p>
+  {% if not user %}
+    <a class="cta big" href="{{ url_for('register') }}">إنشاء حساب الآن</a>
+    <a class="ghost big" href="{{ url_for('login') }}">لدي حساب بالفعل</a>
+  {% else %}
+    <a class="cta big" href="{{ url_for('courses') }}">ادخل على كورسات {{ user['section'] }}</a>
+  {% endif %}
+</section>
+<section class="stats">
+  <div class="stat"><strong>{{ stats.courses }}</strong><span>كورس</span></div>
+  <div class="stat"><strong>{{ stats.students }}</strong><span>طالب مسجل</span></div>
+  <div class="stat"><strong>{{ stats.posts }}</strong><span>موضوع بالمنتدى</span></div>
+</section>
+<section>
+  <h2>أحدث الكورسات</h2>
+  <div class="cards">
+    {% for c in latest %}
+      <article class="card">
+        <span class="tag">{{ c['section'] }}</span>
+        <h3>{{ c['title'] }}</h3>
+        <p>{{ c['description'] }}</p>
+        <small>المعلم: {{ c['teacher'] }}</small>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

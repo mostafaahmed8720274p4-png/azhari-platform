@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}حسابي{% endblock %}
+{% block content %}
+<section class="form-card">
+  <h1>حسابي</h1>
+  <dl class="facts">
+    <div><dt>اسم الطالب</dt><dd>{{ user['student_name'] }}</dd></div>
+    <div><dt>اسم ولي الأمر</dt><dd>{{ user['parent_name'] }}</dd></div>
+    <div><dt>هاتف الطالب</dt><dd>{{ user['student_phone'] }}</dd></div>
+    <div><dt>هاتف ولي الأمر</dt><dd>{{ user['parent_phone'] }}</dd></div>
+    <div><dt>البريد الإلكتروني</dt><dd>{{ user['email'] }}</dd></div>
+    <div><dt>القسم</dt><dd>{{ user['section'] }}</dd></div>
+  </dl>
+  <p class="muted">مشاركاتك: {{ stats.posts }} موضوع · {{ stats.replies }} رد</p>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}الكورسات{% endblock %}
+{% block content %}
+<h1>الكورسات</h1>
+<div class="filter">
+  <a class="pill {{ 'active' if not chosen }}" href="{{ url_for('courses') }}">الكل</a>
+  <a class="pill {{ 'active' if chosen=='علمي' }}" href="{{ url_for('courses', section='علمي') }}">علمي</a>
+  <a class="pill {{ 'active' if chosen=='أدبي' }}" href="{{ url_for('courses', section='أدبي') }}">أدبي</a>
+</div>
+<div class="cards">
+  {% for c in rows %}
+    <article class="card">
+      <span class="tag">{{ c['section'] }}</span>
+      <h3>{{ c['title'] }}</h3>
+      <p>{{ c['description'] }}</p>
+      <small>المعلم: {{ c['teacher'] }}</small>
+    </article>
+  {% else %}
+    <p>لا توجد كورسات معروضة بعد.</p>
+  {% endfor %}
+</div>
+{% endblock %}

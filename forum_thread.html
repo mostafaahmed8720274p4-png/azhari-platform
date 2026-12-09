@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ post['title'] }}{% endblock %}
+{% block content %}
+<article class="thread">
+  <h1>{{ post['title'] }}</h1>
+  <small>بواسطة {{ post['student_name'] }} ({{ post['section'] }}) · {{ post['created_at'][:16] }}</small>
+  <p class="body">{{ post['body'] }}</p>
+</article>
+<section class="replies">
+  <h2>الردود ({{ replies|length }})</h2>
+  {% for r in replies %}
+    <div class="reply">
+      <strong>{{ r['student_name'] }}</strong>
+      <small>{{ r['created_at'][:16] }}</small>
+      <p>{{ r['body'] }}</p>
+    </div>
+  {% else %}
+    <p class="muted">لا توجد ردود بعد.</p>
+  {% endfor %}
+</section>
+<section class="form-card">
+  <h2>رد جديد</h2>
+  {% if user %}
+    <form method="post" action="{{ url_for('forum_reply', post_id=post['id']) }}">
+      <textarea name="body" rows="3" required placeholder="اكتب ردك هنا"></textarea>
+      <button class="cta" type="submit">إرسال الرد</button>
+    </form>
+  {% else %}
+    <p class="muted"><a href="{{ url_for('login') }}">سجل دخولك</a> لتكتب رد.</p>
+  {% endif %}
+</section>
+{% endblock %}
